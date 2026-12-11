@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
 import { IconType } from "react-icons";
-import { Experience, FreelanceService, GraduationWish, Hobby, InvitedGuest, NeoMood, Profile, Project, Publication, Stat, TechItem } from '@/shared/types';
+import { Experience, FreelanceService, Hobby, NeoMood, Profile, Project, Publication, Stat, TechItem } from '@/shared/types';
 
 export interface ContactRequestBody {
   name?: string;
@@ -73,43 +72,6 @@ export interface EmailPayload {
   email: string;
   subject: string;
   message: string;
-}
-
-export interface GraduationPageProps {
-  invite: InvitedGuest | null;
-}
-
-export interface GraduationCountdownProps {
-  start: number;
-  end: number;
-  initialNow: number;
-  className?: string;
-}
-
-export interface GuestResponseBody {
-  name?: string;
-  invite?: string;
-  attending?: boolean;
-  wish?: string;
-}
-
-export interface GuestResponsePayload {
-  name?: string;
-  invite?: string;
-  attending: boolean;
-  wish: string;
-}
-
-export interface GraduationGuestbookProps {
-  invite: InvitedGuest | null;
-  children: ReactNode;
-}
-
-export interface GraduationJoinDialogProps {
-  open: boolean;
-  invite: InvitedGuest | null;
-  onClose: () => void;
-  onWish: (wish: GraduationWish) => void;
 }
 
 export interface NeoAsisProps {

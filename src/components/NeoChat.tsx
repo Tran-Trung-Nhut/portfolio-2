@@ -14,17 +14,15 @@ export const NeoChatHeader = ({
   status,
   closeLabel,
   onClose,
-  titleId,
   className = '',
 }: {
   status: string;
   closeLabel: string;
   onClose: () => void;
-  titleId?: string;
   className?: string;
 }) => (
   <header className={`neo-chat-header ${className}`}>
-    <h2 id={titleId} className="neo-chat-name">Neo Asis</h2>
+    <h2 className="neo-chat-name">Neo Asis</h2>
     <p className="neo-chat-status">
       <span className="neo-chat-dot" aria-hidden="true" />
       {status}

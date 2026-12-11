@@ -79,35 +79,4 @@ export interface Stat {
   label: string;
 }
 
-export interface GraduationConfig {
-  gio: string;
-  ngay: string;
-  diaDiem: string;
-  batDau: string;
-  ketThuc: string;
-  mapQuery: string;
-  khachMacDinh: string;
-}
-
-export interface InvitedGuest {
-  token: string;
-  name: string;
-}
-
-export interface GraduationWish {
-  name: string;
-  wish: string;
-  mine?: boolean;
-}
-
-export interface GuestReview {
-  valid: boolean;
-  reply: string;
-}
-
 export type NeoMood = 'greet' | 'think' | 'answer' | 'happy' | 'sorry' | 'smug';
-
-export interface NeoChatLine {
-  from: 'assistant' | 'user';
-  text: string;
-}
