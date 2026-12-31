@@ -90,8 +90,7 @@
   color: var(--neodawn-lilac);
 }
 
-.neodawn-play,
-.nav-game {
+.neodawn-play {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -99,30 +98,19 @@
   color: var(--neodawn-plum);
   font-weight: 700;
   white-space: nowrap;
-  transition: background var(--transition-fast), transform var(--transition-fast);
-}
-
-.neodawn-play {
   padding: 14px 28px;
   border-radius: var(--radius-md);
   font-size: 1rem;
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
-.nav-game {
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-}
-
-.neodawn-play:hover,
-.nav-game:hover {
+.neodawn-play:hover {
   background: var(--neodawn-gold-light);
   transform: translateY(-2px);
 }
 
 .neodawn-play:focus-visible,
-.nav-game:focus-visible {
+.neodawn-invite button:focus-visible {
   outline: 3px solid var(--neodawn-ivory);
   outline-offset: 3px;
 }
@@ -133,27 +121,140 @@
   outline-offset: -3px;
 }
 
-/* On a computer the top of the artwork shows below the hero, so that visitors scroll down to it */
-@media (min-width: 1025px) {
-  .hero:has(+ .neodawn) {
-    min-height: calc(100vh - 120px);
-  }
-}
-
 @media (max-width: 1200px) {
   .neodawn-panel {
     grid-template-columns: 1fr;
   }
 }
 
-/* Room for the button beside the links, before they fold into the menu */
-@media (min-width: 769px) and (max-width: 920px) {
-  .nav-links {
-    gap: 4px;
+/* ─── Neo Asis invites visitors to the game ─────────────── */
+/* A speech bubble. Its tail points at the button of Neo Asis: to the right, on phones down */
+.neodawn-invite {
+  position: absolute;
+  right: calc(var(--fab-size) + 24px);
+  bottom: 0;
+  width: 380px;
+  border-radius: var(--radius-lg);
+  background: var(--neodawn-ground);
+  color: var(--neodawn-ivory);
+  box-shadow: 0 0 0 1px rgba(255, 243, 220, 0.14), 0 20px 56px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateX(16px) scale(0.92);
+  transform-origin: right bottom;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.neodawn-invite.open {
+  opacity: 1;
+  transform: none;
+}
+
+.neodawn-invite::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  bottom: calc(var(--fab-size) / 2 - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.neodawn-invite-art {
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  object-position: center 8%;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.neodawn-invite-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: rgba(29, 17, 64, 0.7);
+  color: var(--neodawn-ivory);
+  transition: background var(--transition-fast);
+}
+
+.neodawn-invite-close:hover {
+  background: var(--neodawn-plum);
+}
+
+.neodawn-invite-body {
+  position: relative;
+  z-index: 1;
+  padding: 4px 20px 20px;
+}
+
+.neodawn-invite-body p {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.neodawn-invite-body strong {
+  font-weight: 800;
+  color: var(--neodawn-gold);
+}
+
+.neodawn-invite-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.neodawn-invite-options > * {
+  flex: 1;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.neodawn-invite-ask {
+  border: 1.5px solid rgba(255, 243, 220, 0.35);
+  background: transparent;
+  color: var(--neodawn-ivory);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.neodawn-invite-ask:hover {
+  border-color: var(--neodawn-ivory);
+  background: rgba(255, 243, 220, 0.1);
+}
+
+/* Low screens, such as small laptops: leaves the portrait free */
+@media (max-height: 800px) {
+  .neodawn-invite-art {
+    height: 84px;
+  }
+}
+
+@media (max-width: 560px) {
+  .neodawn-invite {
+    right: 0;
+    bottom: calc(var(--fab-size) + 18px);
+    width: min(380px, calc(100vw - 2rem));
+    transform: translateY(16px) scale(0.92);
   }
 
-  .nav-links a {
-    padding: 8px;
+  .neodawn-invite::after {
+    right: calc(var(--fab-size) / 2 - 9px);
+    bottom: -7px;
   }
 }
 
@@ -164,11 +265,6 @@
 
   .neodawn-body {
     padding: 24px;
-  }
-
-  .nav-game {
-    margin-left: auto;
-    margin-right: 4px;
   }
 }
 
@@ -191,12 +287,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .neodawn-play,
-  .nav-game {
+  .neodawn-invite {
     transition: none;
   }
 
-  .neodawn-play:hover,
-  .nav-game:hover {
+  .neodawn-play:hover {
     transform: none;
   }
 }

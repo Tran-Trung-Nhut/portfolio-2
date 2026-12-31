@@ -4,8 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { FaBars, FaGamepad, FaTimes } from 'react-icons/fa';
-import { navItems, NEODAWN_URL } from '@/shared/constants';
+import { FaBars, FaTimes } from 'react-icons/fa';
+import { navItems } from '@/shared/constants';
 import logoPrimary from '@/assets/logo.svg';
 import logoAlt from '@/assets/logo.alt.png';
 
@@ -51,15 +51,6 @@ const Navbar = () => {
             </Link>
           ))}
         </div>
-
-        <a
-          href={NEODAWN_URL}
-          target="_blank"
-          rel="noopener"
-          className="nav-game"
-        >
-          <FaGamepad /> Play Neodawn
-        </a>
 
         <button
           className="nav-mobile-toggle"
