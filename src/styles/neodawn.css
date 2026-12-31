@@ -1,0 +1,202 @@
+/* ─── Neodawn (my game) ─────────────────────────────────── */
+/* The colours come from the game's artwork. --neodawn-ground is the exact colour of its bottom edge,
+   so the picture runs into the panel without a seam and never has to be cropped */
+:root {
+  --neodawn-ground: #3d2350;
+  --neodawn-plum: #1d1140;
+  --neodawn-gold: #ffc23e;
+  --neodawn-gold-light: #ffdf8e;
+  --neodawn-ivory: #fff3dc;
+  --neodawn-lilac: #d6cbea;
+}
+
+.neodawn {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--max-width) + 48px);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.neodawn-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  background: var(--neodawn-ground);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.neodawn-art img {
+  width: 100%;
+  /* Fades the corner where the bamboo would end in a hard edge */
+  mask-image: linear-gradient(to top right, transparent 1%, #000 12%);
+}
+
+.neodawn-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 36px;
+}
+
+.neodawn-title {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--neodawn-ivory);
+  text-wrap: balance;
+}
+
+.neodawn-desc {
+  color: var(--neodawn-lilac);
+}
+
+.neodawn-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.neodawn-modes li {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.neodawn-modes strong {
+  font-size: 0.9375rem;
+  color: var(--neodawn-gold-light);
+}
+
+.neodawn-modes span {
+  color: var(--neodawn-lilac);
+}
+
+.neodawn-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.neodawn-cta p {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--neodawn-lilac);
+}
+
+.neodawn-play,
+.nav-game {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--neodawn-gold);
+  color: var(--neodawn-plum);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.neodawn-play {
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+}
+
+.nav-game {
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.neodawn-play:hover,
+.nav-game:hover {
+  background: var(--neodawn-gold-light);
+  transform: translateY(-2px);
+}
+
+.neodawn-play:focus-visible,
+.nav-game:focus-visible {
+  outline: 3px solid var(--neodawn-ivory);
+  outline-offset: 3px;
+}
+
+/* The panel clips what is outside of it, so this ring goes inside */
+.neodawn-art:focus-visible {
+  outline: 3px solid var(--neodawn-ivory);
+  outline-offset: -3px;
+}
+
+/* On a computer the top of the artwork shows below the hero, so that visitors scroll down to it */
+@media (min-width: 1025px) {
+  .hero:has(+ .neodawn) {
+    min-height: calc(100vh - 120px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .neodawn-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Room for the button beside the links, before they fold into the menu */
+@media (min-width: 769px) and (max-width: 920px) {
+  .nav-links {
+    gap: 4px;
+  }
+
+  .nav-links a {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .neodawn {
+    padding: 0 16px 56px;
+  }
+
+  .neodawn-body {
+    padding: 24px;
+  }
+
+  .nav-game {
+    margin-left: auto;
+    margin-right: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .neodawn-modes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .neodawn-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .neodawn-play {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neodawn-play,
+  .nav-game {
+    transition: none;
+  }
+
+  .neodawn-play:hover,
+  .nav-game:hover {
+    transform: none;
+  }
+}
