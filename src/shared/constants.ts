@@ -26,6 +26,16 @@ export const navItems = [
   { label: "Contact", path: "/contact" },
 ];
 
+// ─── NEODAWN (MY GAME) ─────────────────────────────────────
+export const NEODAWN_URL = "https://neodawn.trantrungnhut.id.vn";
+
+export const NEODAWN_MODES = [
+  { name: "Nine Nights", description: "Build by day, survive by night" },
+  { name: "Boss Hunt", description: "Beat five bosses, one by one" },
+  { name: "Vs Machines", description: "Lead an army against bots" },
+  { name: "Vs Players", description: "Battle online, up to 3 v 3" },
+];
+
 // ─── ICON & COLOR MAPPING ──────────────────────────────────
 export const TECH_ICON_MAP: Record<string, IconDescriptor> = {
   "TypeScript": { icon: SiTypescript, color: "#3178C6" },

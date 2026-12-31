@@ -1,0 +1,297 @@
+/* ─── Neodawn (my game) ─────────────────────────────────── */
+/* The colours come from the game's artwork. --neodawn-ground is the exact colour of its bottom edge,
+   so the picture runs into the panel without a seam and never has to be cropped */
+:root {
+  --neodawn-ground: #3d2350;
+  --neodawn-plum: #1d1140;
+  --neodawn-gold: #ffc23e;
+  --neodawn-gold-light: #ffdf8e;
+  --neodawn-ivory: #fff3dc;
+  --neodawn-lilac: #d6cbea;
+}
+
+.neodawn {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: calc(var(--max-width) + 48px);
+  margin: 0 auto;
+  padding: 0 24px 80px;
+  scroll-margin-top: calc(var(--nav-height) + 24px);
+}
+
+.neodawn-panel {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  background: var(--neodawn-ground);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.neodawn-art img {
+  width: 100%;
+  /* Fades the corner where the bamboo would end in a hard edge */
+  mask-image: linear-gradient(to top right, transparent 1%, #000 12%);
+}
+
+.neodawn-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 36px;
+}
+
+.neodawn-title {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: var(--neodawn-ivory);
+  text-wrap: balance;
+}
+
+.neodawn-desc {
+  color: var(--neodawn-lilac);
+}
+
+.neodawn-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.neodawn-modes li {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.neodawn-modes strong {
+  font-size: 0.9375rem;
+  color: var(--neodawn-gold-light);
+}
+
+.neodawn-modes span {
+  color: var(--neodawn-lilac);
+}
+
+.neodawn-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.neodawn-cta p {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--neodawn-lilac);
+}
+
+.neodawn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--neodawn-gold);
+  color: var(--neodawn-plum);
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 14px 28px;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.neodawn-play:hover {
+  background: var(--neodawn-gold-light);
+  transform: translateY(-2px);
+}
+
+.neodawn-play:focus-visible,
+.neodawn-invite button:focus-visible {
+  outline: 3px solid var(--neodawn-ivory);
+  outline-offset: 3px;
+}
+
+/* The panel clips what is outside of it, so this ring goes inside */
+.neodawn-art:focus-visible {
+  outline: 3px solid var(--neodawn-ivory);
+  outline-offset: -3px;
+}
+
+@media (max-width: 1200px) {
+  .neodawn-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Neo Asis invites visitors to the game ─────────────── */
+/* A speech bubble. Its tail points at the button of Neo Asis: to the right, on phones down */
+.neodawn-invite {
+  position: absolute;
+  right: calc(var(--fab-size) + 24px);
+  bottom: 0;
+  width: 380px;
+  border-radius: var(--radius-lg);
+  background: var(--neodawn-ground);
+  color: var(--neodawn-ivory);
+  box-shadow: 0 0 0 1px rgba(255, 243, 220, 0.14), 0 20px 56px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateX(16px) scale(0.92);
+  transform-origin: right bottom;
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.neodawn-invite.open {
+  opacity: 1;
+  transform: none;
+}
+
+.neodawn-invite::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  bottom: calc(var(--fab-size) / 2 - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.neodawn-invite-art {
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  object-position: center 8%;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+
+.neodawn-invite-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: rgba(29, 17, 64, 0.7);
+  color: var(--neodawn-ivory);
+  transition: background var(--transition-fast);
+}
+
+.neodawn-invite-close:hover {
+  background: var(--neodawn-plum);
+}
+
+.neodawn-invite-body {
+  position: relative;
+  z-index: 1;
+  padding: 4px 20px 20px;
+}
+
+.neodawn-invite-body p {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.neodawn-invite-body strong {
+  font-weight: 800;
+  color: var(--neodawn-gold);
+}
+
+.neodawn-invite-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.neodawn-invite-options > * {
+  flex: 1;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.neodawn-invite-ask {
+  border: 1.5px solid rgba(255, 243, 220, 0.35);
+  background: transparent;
+  color: var(--neodawn-ivory);
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.neodawn-invite-ask:hover {
+  border-color: var(--neodawn-ivory);
+  background: rgba(255, 243, 220, 0.1);
+}
+
+/* Low screens, such as small laptops: leaves the portrait free */
+@media (max-height: 800px) {
+  .neodawn-invite-art {
+    height: 84px;
+  }
+}
+
+@media (max-width: 560px) {
+  .neodawn-invite {
+    right: 0;
+    bottom: calc(var(--fab-size) + 18px);
+    width: min(380px, calc(100vw - 2rem));
+    transform: translateY(16px) scale(0.92);
+  }
+
+  .neodawn-invite::after {
+    right: calc(var(--fab-size) / 2 - 9px);
+    bottom: -7px;
+  }
+}
+
+@media (max-width: 768px) {
+  .neodawn {
+    padding: 0 16px 56px;
+  }
+
+  .neodawn-body {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .neodawn-modes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .neodawn-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .neodawn-play {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neodawn-play,
+  .neodawn-invite {
+    transition: none;
+  }
+
+  .neodawn-play:hover {
+    transform: none;
+  }
+}
